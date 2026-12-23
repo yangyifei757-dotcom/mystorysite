@@ -14,9 +14,12 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     return { title: 'Novel Not Found - IvyNovel' }
   }
 
-  const coverUrl = novel.cover_url?.startsWith('http')
-    ? novel.cover_url
-    : `https://ivynovel.com${novel.cover_url}`
+ const rawCoverUrl = novel.cover_url?.startsWith('http')
+  ? novel.cover_url
+  : `https://ivynovel.com${novel.cover_url}`
+
+// 通过自己网站的代理来提供图片，避免 Supabase 的爬虫限制
+const coverUrl = `https://ivynovel.com/api/og-image?url=${encodeURIComponent(rawCoverUrl)}`
 
   const description = novel.description || 'Read this novel on IvyNovel'
 
