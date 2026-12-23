@@ -18,21 +18,23 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     ? novel.cover_url
     : `https://ivynovel.com${novel.cover_url}`
 
-    return {
+  const description = novel.description || 'Read this novel on IvyNovel'
+
+  return {
     title: novel.title,
-    description: novel.description || 'Read this novel on IvyNovel',
+    description,
     openGraph: {
       title: novel.title,
-      description: novel.description || 'Read this novel on IvyNovel',
+      description,
       url: `https://ivynovel.com/novel/${id}`,
       siteName: 'IvyNovel',
-      images: [{ url: coverUrl, width: 1200, height: 630 }],
-      type: 'book',
+      images: [coverUrl],
+      type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title: novel.title,
-      description: novel.description || 'Read this novel on IvyNovel',
+      description,
       images: [coverUrl],
     },
   }
