@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
 }
 export default function NovelPage({ novelId }: { novelId: string }) {
   const id = novelId
+  // 后面所有用到 id 的地方都不用改
 
   const [novel, setNovel] = useState<any>(null)
   const [chapters, setChapters] = useState<any[]>([])
