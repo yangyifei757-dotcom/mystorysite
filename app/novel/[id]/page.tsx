@@ -238,7 +238,64 @@ export default function NovelPage() {
             </div>
           </div>
         </div>
-
+        {/* 分享按钮 */}
+        <div className="mb-8">
+          <h2 className="text-xl font-['Jost'] font-black text-foreground mb-3">Share</h2>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => {
+                const url = window.location.href
+                const text = `Check out ${novel.title} on IvyNovel`
+                window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank')
+              }}
+              className="px-5 py-2 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition"
+            >
+              X
+            </button>
+            <button
+              onClick={() => {
+                const url = window.location.href
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank')
+              }}
+              className="px-5 py-2 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition"
+            >
+              Facebook
+            </button>
+            <button
+              onClick={() => {
+                const url = window.location.href
+                const text = `Check out ${novel.title} on IvyNovel`
+                window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank')
+              }}
+              className="px-5 py-2 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition"
+            >
+              WhatsApp
+            </button>
+            <button
+              onClick={() => {
+                const url = window.location.href
+                const text = `Check out ${novel.title} on IvyNovel`
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank')
+              }}
+              className="px-5 py-2 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition"
+            >
+              Telegram
+            </button>
+            <button
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.href)
+                  alert('Link copied!')
+                } catch {
+                  alert('请手动复制地址栏链接')
+                }
+              }}
+              className="px-5 py-2 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:bg-accent transition"
+            >
+              Copy Link
+            </button>
+          </div>
+        </div>
         {/* Synopsis 区域 */}
         <div className="mb-8">
           <h2 className="text-xl font-['Jost'] font-black text-foreground mb-2">Synopsis</h2>
