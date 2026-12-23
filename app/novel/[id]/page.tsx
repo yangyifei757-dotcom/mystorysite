@@ -14,7 +14,41 @@ function formatChapterTitle(orderNum: number, title: string | null | undefined) 
   }
   return `Chapter ${orderNum}: ${title}`
 }
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  const { data: novel } = await supabase
+    .from('novels')
+    .select('title, description, cover_url')
+    .eq('id', params.id)
+    .single()
 
+  if (!novel) {
+    return { title: 'Novel Not Found - IvyNovel' }
+  }
+
+  // 确保封面图是完整的绝对地址，社交平台才能抓取
+  const coverUrl = novel.cover_url?.startsWith('http')
+    ? novel.cover_url
+    : `https://ivynovel.com${novel.cover_url}` // 如果封面是相对路径，补全域名
+
+  return {
+    title: novel.title,
+    description: novel.description,
+    openGraph: {
+      title: novel.title,
+      description: novel.description || 'Read this novel on IvyNovel',
+      url: `https://ivynovel.com/novel/${params.id}`,
+      siteName: 'IvyNovel',
+      images: [
+        {
+          url: coverUrl,
+          width: 1200,
+          height: 630,
+        },
+      ],
+      type: 'book',
+    },
+  }
+}
 export default function NovelPage() {
   const params = useParams()
   const id = params.id as string
