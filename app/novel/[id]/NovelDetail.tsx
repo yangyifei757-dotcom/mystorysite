@@ -49,9 +49,8 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     },
   }
 }
-export default function NovelPage() {
-  const params = useParams()
-  const id = params.id as string
+export default function NovelPage({ novelId }: { novelId: string }) {
+  const id = novelId
 
   const [novel, setNovel] = useState<any>(null)
   const [chapters, setChapters] = useState<any[]>([])
