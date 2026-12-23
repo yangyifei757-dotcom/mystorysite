@@ -1,8 +1,8 @@
 import { supabase } from '@/lib/supabaseClient'
 import NovelDetail from './NovelDetail'
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  const { id } = params
 
   const { data: novel } = await supabase
     .from('novels')
@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 }
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
-  return <NovelDetail novelId={id} />
+export default function Page({ params }: { params: { id: string } }) {
+  return <NovelDetail novelId={params.id} />
 }
